@@ -1,0 +1,226 @@
+/* ===== Dark Timetable Grid (matches reference image) ===== */
+.timetable-dark-wrap {
+  background: #121420;
+}
+
+.timetable-dark-header {
+  background: #1a1f2e;
+  border-bottom: 1px solid #2a3142;
+}
+
+.timetable-select {
+  background: #252b3b;
+  color: #e2e8f0;
+  border: 1px solid #3d4459;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.timetable-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timetable-grid {
+  display: grid;
+  grid-template-columns: 72px repeat(5, minmax(100px, 1fr));
+  min-width: 640px;
+  gap: 6px;
+  padding: 12px;
+}
+
+.tt-header {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-align: center;
+  padding: 10px 4px;
+}
+
+.tt-header.day {
+  color: #e2e8f0;
+}
+
+.tt-period {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.tt-period-num {
+  font-weight: 700;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.tt-period-time {
+  margin-top: 2px;
+  font-size: 0.7rem;
+}
+
+.tt-cell {
+  border-radius: 10px;
+  padding: 10px 8px;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-left: 3px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tt-cell:hover:not(.tt-empty) {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.tt-cell .subject {
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.tt-cell .teacher {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.tt-cell .changed-tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fb923c;
+  background: rgba(251, 146, 60, 0.15);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.tt-empty {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed #2a3142;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* ===== Calendar Grid ===== */
+.cal-grid-header,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 4px;
+  background: #f1f5f9;
+  border-bottom: 2px solid #1e3a5f;
+  color: #334155;
+}
+
+.cal-dow.sun { color: #dc2626; }
+.cal-dow.sat { color: #2563eb; }
+
+.cal-cell {
+  min-height: 90px;
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .cal-cell { min-height: 110px; }
+}
+
+.cal-cell:hover {
+  background: #f8fafc;
+}
+
+.cal-cell.other-month {
+  background: #fafafa;
+  color: #cbd5e1;
+}
+
+.cal-cell.today {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cal-cell.selected {
+  background: #eff6ff;
+}
+
+.cal-cell.highlight-exam {
+  background: #dbeafe;
+}
+
+.cal-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cal-date.sun { color: #dc2626; }
+.cal-date.sat { color: #2563eb; }
+.cal-date.other { color: #cbd5e1; }
+
+.cal-event {
+  font-size: 0.65rem;
+  line-height: 1.3;
+  color: #475569;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .cal-event { font-size: 0.72rem; white-space: normal; }
+}
+
+.cal-event-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #dc2626;
+}
+
+/* ===== Nav active states ===== */
+.nav-tab.active,
+.mobile-nav.active {
+  color: #2563eb !important;
+  background: #eff6ff;
+}
+
+.mobile-nav.active i {
+  color: #2563eb;
+}
+
+/* ===== Safe area for iOS ===== */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ===== Scrollbar ===== */
+.timetable-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.timetable-scroll::-webkit-scrollbar-thumb {
+  background: #3d4459;
+  border-radius: 3px;
+}
