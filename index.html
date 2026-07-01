@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="description" content="2학년 2반 담임반 홈페이지 - 시간표, 급식, 학사일정, 수행평가">
+
+  <title>2학년 2반 | 학급 홈페이지</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/custom.css">
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          fontFamily: { sans: ['Noto Sans KR', 'sans-serif'] },
+
+          colors: {
+
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+
+          },
+
+        },
+
+      },
+
+    };
+
+  </script>
+
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-20 md:pb-0">
+
+
+
+  <!-- Top Header -->
+
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+
+      <a href="#dashboard" class="flex items-center gap-2.5 nav-tab" data-tab="dashboard">
+
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-600 to-indigo-600 text-white text-xs font-bold flex items-center justify-center">2-2</span>
+
+        <span class="font-bold text-slate-800 hidden sm:block">학급 홈페이지</span>
+
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1" id="desktopNav">
+
+        <button class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition" data-tab="dashboard"><i class="fa-solid fa-house mr-1.5"></i>대시보드</button>
+
+        <button class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition" data-tab="notices"><i class="fa-solid fa-clipboard-list mr-1.5"></i>수행평가</button>
+
+        <button class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition" data-tab="timetable"><i class="fa-solid fa-table mr-1.5"></i>시간표</button>
+
+        <button class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition" data-tab="calendar"><i class="fa-solid fa-calendar-days mr-1.5"></i>학사일정</button>
+
+        <button class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition" data-tab="lunch"><i class="fa-solid fa-utensils mr-1.5"></i>급식표</button>
+
+      </nav>
+
+      <div class="text-xs text-slate-500 hidden lg:block" id="headerDate"></div>
+
+    </div>
+
+  </header>
+
+
+
+  <main class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+
+
+
+    <!-- ===== DASHBOARD ===== -->
+
+    <section id="panel-dashboard" class="tab-panel">
+
+      <div class="mb-6">
+
+        <p class="text-sm font-semibold text-brand-600 mb-1" id="dashGreeting"></p>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">오늘 한눈에 보기</h1>
+
+      </div>
+
+
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+
+        <!-- Today's Timetable -->
+
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+
+            <h2 class="font-bold text-slate-800"><i class="fa-solid fa-clock text-brand-600 mr-2"></i>오늘의 시간표</h2>
+
+            <button class="text-xs text-brand-600 font-medium nav-tab" data-tab="timetable">전체 보기 →</button>
+
+          </div>
+
+          <div id="dashTimetable" class="p-4 space-y-2 max-h-80 overflow-y-auto"></div>
+
+        </div>
+
+
+
+        <!-- Upcoming Event -->
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+          <div class="px-5 py-4 border-b border-slate-100">
+
+            <h2 class="font-bold text-slate-800"><i class="fa-solid fa-bell text-amber-500 mr-2"></i>다가오는 일정</h2>
+
+          </div>
+
+          <div id="dashEvent" class="p-5"></div>
+
+        </div>
+
+
+
+        <!-- Today's Lunch -->
+
+        <div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+
+            <h2 class="font-bold text-slate-800"><i class="fa-solid fa-utensils text-emerald-600 mr-2"></i>오늘의 급식</h2>
+
+            <button class="text-xs text-brand-600 font-medium nav-tab" data-tab="lunch">급식표 →</button>
+
+          </div>
+
+          <div id="dashLunch" class="p-5"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===== NOTICES ===== -->
+
+    <section id="panel-notices" class="tab-panel hidden">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+
+        <div>
+
+          <h1 class="text-2xl md:text-3xl font-bold text-slate-900">수행평가 공지</h1>
+
+          <p class="text-slate-500 text-sm mt-1">완료한 과제는 체크하고, 새 수행평가를 추가할 수 있어요.</p>
+
+        </div>
+
+        <button id="openAddModal" class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 text-white rounded-xl font-medium text-sm hover:bg-brand-700 transition shadow-sm">
+
+          <i class="fa-solid fa-plus"></i> 새 수행평가 추가
+
+        </button>
+
+      </div>
+
+
+
+      <div class="flex gap-2 mb-5">
+
+        <button class="notice-filter px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white" data-filter="all">전체</button>
+
+        <button class="notice-filter px-4 py-2 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-600" data-filter="pending">미완료</button>
+
+        <button class="notice-filter px-4 py-2 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-600" data-filter="done">완료</button>
+
+      </div>
+
+
+
+      <div id="noticeList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    </section>
+
+
+
+    <!-- ===== TIMETABLE ===== -->
+
+    <section id="panel-timetable" class="tab-panel hidden">
+
+      <div class="mb-6">
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">학급 시간표</h1>
+
+        <p class="text-slate-500 text-sm mt-1">2학년 2반 공식 시간표</p>
+
+      </div>
+
+      <div class="timetable-dark-wrap rounded-2xl overflow-hidden shadow-xl">
+
+        <div class="timetable-dark-header px-4 py-3 flex items-center gap-3">
+
+          <select class="timetable-select" disabled><option>2학년</option></select>
+
+          <select class="timetable-select" disabled><option>2반</option></select>
+
+        </div>
+
+        <div class="timetable-scroll">
+
+          <div id="timetableGrid" class="timetable-grid"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===== CALENDAR ===== -->
+
+    <section id="panel-calendar" class="tab-panel hidden">
+
+      <div class="mb-6">
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">학사일정</h1>
+
+        <p class="text-slate-500 text-sm mt-1">학교 주요 행사와 시험 일정</p>
+
+      </div>
+
+
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 bg-slate-50">
+
+          <button id="calToday" class="px-3 py-1.5 text-sm font-medium border-2 border-brand-600 text-brand-600 rounded-lg hover:bg-brand-50 transition">
+
+            <i class="fa-regular fa-calendar-check mr-1"></i>오늘
+
+          </button>
+
+          <div class="flex items-center gap-3">
+
+            <button id="calPrev" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition"><i class="fa-solid fa-chevron-left"></i></button>
+
+            <span id="calMonthLabel" class="font-bold text-lg min-w-[120px] text-center"></span>
+
+            <button id="calNext" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition"><i class="fa-solid fa-chevron-right"></i></button>
+
+          </div>
+
+          <div class="flex items-center gap-2">
+
+            <select id="calYearSelect" class="text-sm border border-slate-300 rounded-lg px-2 py-1.5"></select>
+
+            <select id="calMonthSelect" class="text-sm border border-slate-300 rounded-lg px-2 py-1.5"></select>
+
+            <button id="calGo" class="px-3 py-1.5 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 transition">이동</button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="cal-grid-header">
+
+          <div class="cal-dow sun">일</div>
+
+          <div class="cal-dow">월</div>
+
+          <div class="cal-dow">화</div>
+
+          <div class="cal-dow">수</div>
+
+          <div class="cal-dow">목</div>
+
+          <div class="cal-dow">금</div>
+
+          <div class="cal-dow sat">토</div>
+
+        </div>
+
+        <div id="calGrid" class="cal-grid"></div>
+
+      </div>
+
+
+
+      <div id="calDetail" class="mt-4 bg-white rounded-2xl border border-slate-200 p-5 hidden">
+
+        <h3 class="font-bold text-slate-800 mb-2" id="calDetailTitle"></h3>
+
+        <ul id="calDetailList" class="space-y-2"></ul>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===== LUNCH ===== -->
+
+    <section id="panel-lunch" class="tab-panel hidden">
+
+      <div class="mb-6">
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">급식표</h1>
+
+        <p class="text-slate-500 text-sm mt-1">2026년 7~8월 식단 · 올바른 식생활, 건강한 미래</p>
+
+      </div>
+
+
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6">
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+
+          <div class="flex items-center gap-2">
+
+            <button id="lunchPrev" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50"><i class="fa-solid fa-chevron-left"></i></button>
+
+            <input type="date" id="lunchDate" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-medium">
+
+            <button id="lunchNext" class="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50"><i class="fa-solid fa-chevron-right"></i></button>
+
+          </div>
+
+          <button id="lunchToday" class="px-4 py-2 text-sm font-medium text-brand-600 border border-brand-600 rounded-xl hover:bg-brand-50 transition">오늘</button>
+
+        </div>
+
+
+
+        <div id="lunchContent"></div>
+
+      </div>
+
+
+
+      <div class="mt-4 grid grid-cols-7 sm:grid-cols-14 gap-1" id="lunchQuickNav"></div>
+
+    </section>
+
+
+
+  </main>
+
+
+
+  <!-- Mobile Bottom Nav -->
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] safe-bottom">
+
+    <div class="flex justify-around py-1.5">
+
+      <button class="mobile-nav flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium text-slate-500" data-tab="dashboard"><i class="fa-solid fa-house text-base"></i>홈</button>
+
+      <button class="mobile-nav flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium text-slate-500" data-tab="notices"><i class="fa-solid fa-clipboard-list text-base"></i>수행평가</button>
+
+      <button class="mobile-nav flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium text-slate-500" data-tab="timetable"><i class="fa-solid fa-table text-base"></i>시간표</button>
+
+      <button class="mobile-nav flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium text-slate-500" data-tab="calendar"><i class="fa-solid fa-calendar text-base"></i>일정</button>
+
+      <button class="mobile-nav flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium text-slate-500" data-tab="lunch"><i class="fa-solid fa-utensils text-base"></i>급식</button>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- Add Assessment Modal -->
+
+  <div id="addModal" class="fixed inset-0 z-[100] hidden">
+
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="modalBackdrop"></div>
+
+    <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 max-w-md mx-auto bg-white rounded-2xl shadow-2xl p-6">
+
+      <div class="flex items-center justify-between mb-5">
+
+        <h3 class="text-lg font-bold">새 수행평가 추가</h3>
+
+        <button id="closeModal" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+
+      </div>
+
+      <form id="addForm" class="space-y-4">
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">과목</label>
+
+          <input type="text" name="subject" required placeholder="예: 국어" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+
+        </div>
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">제목</label>
+
+          <input type="text" name="title" required placeholder="예: 독서 감상문" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+
+        </div>
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">마감일</label>
+
+          <input type="date" name="deadline" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+
+        </div>
+
+        <div>
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">설명</label>
+
+          <textarea name="description" rows="3" placeholder="과제 상세 내용" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none resize-none"></textarea>
+
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-brand-600 text-white rounded-xl font-medium hover:bg-brand-700 transition">추가하기</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const date = String(today.getDate()).padStart(2, '0');
+      const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const dayName = days[today.getDay()];
+
+      // 1. 상단 헤더 날짜 동기화 (예: 2026년 07월 01일 수요일)
+      const headerDate = document.getElementById('headerDate');
+      if (headerDate) {
+        headerDate.textContent = `${year}년 ${month}월 ${date}일 ${dayName}`;
+      }
+
+      // 2. 대시보드 인사말 날짜 동기화
+      const dashGreeting = document.getElementById('dashGreeting');
+      if (dashGreeting) {
+        dashGreeting.textContent = `${month}월 ${date}일 (${dayName[0]}) 오늘의 안내`;
+      }
+
+      // 3. 급식표 선택창 오늘 날짜로 기본값 동기화 (YYYY-MM-DD)
+      const lunchDate = document.getElementById('lunchDate');
+      if (lunchDate) {
+        lunchDate.value = `${year}-${month}-${date}`;
+      }
+    });
+  </script>
+</body>
+</html>
+
