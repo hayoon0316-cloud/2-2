@@ -192,7 +192,7 @@ const LUNCH_MENU = {
   },
   '2026-07-21': {
     special: '방학식',
-    message: '해당 사항 없음',
+    message: '해당 사항이 없습니다.',
     items: [],
     kcal: null,
   },
