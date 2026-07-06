@@ -192,7 +192,7 @@ const LUNCH_MENU = {
   },
   '2026-07-21': {
     special: '방학식',
-    message: '건강하고 즐거운 방학 보내세요~',
+    message: '해당 사항 없음',
     items: [],
     kcal: null,
   },
@@ -260,28 +260,5 @@ const LUNCH_MENU = {
 };
 
 const DEFAULT_ASSESSMENTS = [
-  {
-    id: 'default-1',
-    subject: '국어',
-    title: '독서 감상문',
-    deadline: '2026-07-10',
-    description: '지정 도서 1권 읽고 800자 이상 감상문 작성',
-    completed: false,
-  },
-  {
-    id: 'default-2',
-    subject: '영어',
-    title: 'English Speech',
-    deadline: '2026-07-15',
-    description: '3분 이내 영어 스피치 발표 (주제: My Future Dream)',
-    completed: false,
-  },
-  {
-    id: 'default-3',
-    subject: '과학',
-    title: '식물 성장 관찰 보고서',
-    deadline: '2026-07-22',
-    description: '4주간 성장 과정 관찰 및 사진 첨부 보고서',
-    completed: false,
-  },
+  
 ];
