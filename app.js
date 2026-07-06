@@ -282,7 +282,7 @@ function renderNotices() {
 
   container.querySelectorAll('.delete-assessment').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (!confirm('이 수행평가를 삭제할까요?')) return;
+      if (!confirm('이 수행평가를 삭제하시겠습니까?')) return;
       const list = loadAssessments().filter((a) => a.id !== btn.dataset.id);
       saveAssessments(list);
       renderNotices();
